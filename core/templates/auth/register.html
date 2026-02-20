@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if is_guest %}Guest Order{% else %}Register{% endif %} - LisEats{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        {% if is_guest %}
+                        <i class="fas fa-user-clock me-2"></i>Order as Guest
+                        {% else %}
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                        {% endif %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% if is_guest %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Order as a guest and verify your phone number with OTP to proceed.
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Create an account to save your order history and track orders.
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        {% if is_guest %}
+                        <div class="mb-3">
+                            <label for="id_phone_number" class="form-label">Phone Number*</label>
+                            {{ form.phone_number }}
+                            <div class="form-text">
+                                Enter your phone number with country code (e.g., +1234567890)
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label">Email (Optional)</label>
+                            {{ form.email }}
+                            <div class="form-text">
+                                Provide email for receipt if desired
+                            </div>
+                        </div>
+                        {% else %}
+                        {{ form|crispy }}
+                        {% endif %}
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                {% if is_guest %}
+                                <i class="fas fa-sms me-2"></i>Send OTP
+                                {% else %}
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                                {% endif %}
+                            </button>
+                            
+                            {% if not is_guest %}
+                            <a href="{% url 'guest_order' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-user-clock me-2"></i>Order as Guest Instead
+                            </a>
+                            {% endif %}
+                            
+                            <a href="" class="btn btn-link">
+                                Already have an account? Login
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Benefits -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h6><i class="fas fa-star me-2 text-warning"></i>Benefits of an Account:</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-1"><i class="fas fa-check text-success me-2"></i>Save order history</li>
+                        <li class="mb-1"><i class="fas fa-check text-success me-2"></i>Track current orders</li>
+                        <li class="mb-1"><i class="fas fa-check text-success me-2"></i>Faster checkout</li>
+                        <li class="mb-1"><i class="fas fa-check text-success me-2"></i>Exclusive offers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

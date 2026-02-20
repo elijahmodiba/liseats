@@ -1,0 +1,34 @@
+{% load static %}
+{% load dict_get %}
+<div class="col-lg-3 col-md-6">
+    <div class="product-card" data-item-id="{{ product.id }}" data-product-name="{{ product.name }}">
+        <div class="product-image img">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <img src="{% static 'images/hero 1.jpg' %}" alt="{{ product.name }}">
+            {% endif %}
+            <div class="product-badge">
+                <span class="badge bg-primary">{{ product.get_size_display }}</span>
+            </div>
+        </div>
+        <div class="product-content">
+            <h4>{{ product.name }}</h4>
+            <p class="text-muted small">{{ product.description|truncatewords:10 }}</p>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="price">R{{ product.price }}</span>
+
+                <!-- if the item is already added to cart hide the input element & show the +/- controls -->
+                {% if product.id in cart_items_ids %}
+                    {% include 'components/quantity-group.html' with hidden=0 quantity=cart_items_ids|dict_get:product.id %}
+                {% else %}
+                    {% include 'components/quantity-group.html' with hidden=1 quantity=cart_items_ids|dict_get:product.id %}
+                {% endif %}
+                <button class="{% if product.id in cart_items_ids %}hidden{% endif %} btn btn-sm btn-primary add-to-cart">
+                    <span class="btn-text"><i class="fas fa-plus"></i> Add</span>
+                    <span class="btn-spinner px-2 hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

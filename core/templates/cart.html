@@ -1,0 +1,296 @@
+{% extends 'base.html' %}{% load static %}
+
+{% block title %}LisEats - Cart{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 mt-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Cart Items -->
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">Your Cart</h4>
+                </div>
+                <div class="card-body">
+                    {% if cart_items %}
+                    <div id="cart-items-list" class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart_items %}
+                                <tr class="cart-item" data-item-id="{{ item.id }}" data-item-name="{{ item.product.name }}" data-item-price="{{ item.product.price }}">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            {% if item.product.image %}
+                                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                                                class="img-thumbnail me-3"
+                                                style="width: 80px; height: 80px; object-fit: cover;">
+                                            {% else %}
+                                            <img src="{% static 'images/default-product.jpg' %}"
+                                                alt="{{ item.product.name }}" class="img-thumbnail me-3"
+                                                style="width: 80px; height: 80px; object-fit: cover;">
+                                            {% endif %}
+                                            <div>
+                                                <h6 class="mb-1">{{ item.product.name }}</h6>
+                                                <p class="text-muted small mb-0">
+                                                    {{ item.product.category.name }} •
+                                                    {{ item.product.get_size_display }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="price">R{{ item.product.price }}</span>
+                                    </td>
+                                    <td>
+                                        {% include 'components/quantity-group.html' with quantity=item.quantity %}
+                                    </td>
+                                    <td>
+                                        <span class="item-total">R{{ item.product.price|floatformat:2 }}</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-danger cart-remove">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <!-- </div> -->
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'menu' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                            </a>
+                            <button class="btn btn-outline-danger" id="clear-cart">
+                                <i class="fas fa-trash me-2"></i>Clear Cart
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="empty-cart text-center py-5" {% if cart_items %}style="display: none;" {% endif %}>
+                        <i class="fas fa-shopping-cart fa-4x text-muted mb-3"></i>
+                        <h4>Your cart is empty</h4>
+                        <p class="text-muted">Add some delicious items from our menu!</p>
+                        <a href="{% url 'menu' %}" class="btn btn-primary mt-3">
+                            <i class="fas fa-utensils me-2"></i>Browse Menu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Order Summary -->
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">Order Summary</h4>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">R{{ subtotal|floatformat:2 }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax (8%):</span>
+                        <span id="tax">R{{ tax|floatformat:2 }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <h5>Total:</h5>
+                        <h5 id="total">R{{ total|floatformat:2 }}</h5>
+                    </div>
+
+                    {% if cart_items %}
+                    <div class="d-grid">
+                        {% if user.is_authenticated or request.session.verified_guest %}
+                        <a href="{% url 'checkout' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-lock me-2"></i>Proceed to Checkout
+                        </a>
+                        {% else %}
+                        <div class="alert alert-info mb-3">
+                            <p class="small mb-2">To checkout, please:</p>
+                            <div class="d-grid gap-2">
+                                <a href="" class="btn btn-sm btn-outline-primary">
+                                    Login to Account
+                                </a>
+                                <a href="{% url 'guest_order' %}" class="btn btn-sm btn-primary">
+                                    Order as Guest
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    {% if user.is_authenticated %}
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-star me-2"></i>
+                        You have a verified account. Your order history will be saved.
+                    </div>
+                    {% elif request.session.verified_guest %}
+                    <div class="alert alert-success mt-3">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Phone number verified. Proceed to checkout.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Pickup Info -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h6><i class="fas fa-clock me-2"></i>Pickup Information</h6>
+                    <p class="small text-muted mb-2">Average preparation time: 15-20 minutes</p>
+                    <p class="small text-muted mb-0">You'll receive an SMS when your order is ready for pickup.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- <script>
+$(document).ready(function() {
+    // Initialize cart functionality
+    initCart();
+    
+    function initCart() {
+        // Update item total when quantity changes
+        $('.cart-quantity').on('change', function() {
+            updateCartItem($(this));
+        });
+        
+        // Plus button
+        $('.cart-plus').click(function() {
+            const input = $(this).siblings('.cart-quantity');
+            let value = parseInt(input.val());
+            if (value < 10) {
+                input.val(value + 1);
+                updateCartItem(input);
+            }
+        });
+        
+        // Minus button
+        $('.cart-minus').click(function() {
+            const input = $(this).siblings('.cart-quantity');
+            let value = parseInt(input.val());
+            if (value > 1) {
+                input.val(value - 1);
+                updateCartItem(input);
+            }
+        });
+        
+        // Remove item
+        $('.cart-remove').click(function() {
+            const productId = $(this).closest('.cart-item').data('product-id');
+            removeCartItem(productId);
+        });
+        
+        // Clear cart
+        $('#clear-cart').click(function() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                $('.cart-item').each(function() {
+                    const productId = $(this).data('product-id');
+                    removeCartItem(productId, false);
+                });
+                location.reload();
+            }
+        });
+    }
+    
+    function updateCartItem(input) {
+        const productId = input.closest('.cart-item').data('product-id');
+        const quantity = parseInt(input.val());
+        
+        $.ajax({
+            url: '{% url "update_cart_item" %}',
+            method: 'POST',
+            data: JSON.stringify({
+                'product_id': productId,
+                'quantity': quantity
+            }),
+            contentType: 'application/json',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            success: function(response) {
+                if (response.success) {
+                    if (response.removed) {
+                        location.reload();
+                    } else {
+                        updateTotals();
+                    }
+                }
+            }
+        });
+    }
+    
+    function removeCartItem(productId, reload = true) {
+        $.ajax({
+            url: '{% url "remove_from_cart" %}',
+            method: 'POST',
+            data: JSON.stringify({
+                'product_id': productId
+            }),
+            contentType: 'application/json',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            success: function(response) {
+                if (response.success && reload) {
+                    location.reload();
+                }
+            }
+        });
+    }
+    
+    function updateTotals() {
+        // Calculate new totals
+        let subtotal = 0;
+        
+        $('.cart-item').each(function() {
+            const price = parseFloat($(this).find('.price').text().replace('R', ''));
+            const quantity = parseInt($(this).find('.cart-quantity').val());
+            const itemTotal = price * quantity;
+            
+            $(this).find('.item-total').text('R' + itemTotal.toFixed(2));
+            subtotal += itemTotal;
+        });
+        
+        const tax = subtotal * 0.08;
+        const total = subtotal + tax;
+        
+        $('#subtotal').text('R' + subtotal.toFixed(2));
+        $('#tax').text('R' + tax.toFixed(2));
+        $('#total').text('R' + total.toFixed(2));
+    }
+    
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+});
+</script> -->
+{% endblock %}

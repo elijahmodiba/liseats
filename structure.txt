@@ -1,0 +1,49 @@
+fastfood_project/
+├── manage.py
+├── requirements.txt
+├── .env
+├── .gitignore
+├── fastfood_site/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+├── core/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── forms.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── utils.py
+│   └── otp_service.py
+├── static/
+│   ├── css/
+│   │   ├── main.scss
+│   │   ├── main.css
+│   │   └── main.css.map
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── cart.js
+│   │   └── otp.js
+│   └── images/
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── menu.html
+│   ├── cart.html
+│   ├── checkout.html
+│   ├── auth/
+│   │   ├── login.html
+│   │   ├── register.html
+│   │   └── otp_verify.html
+│   ├── user/
+│   │   ├── profile.html
+│   │   ├── orders.html
+│   │   └── order_detail.html
+│   └── admin/
+│       └── dashboard.html
+└── media/
+    └── products/

@@ -1,0 +1,19 @@
+{% load static %}
+<div class="col-md-4 col-sm-6">
+    <div class="category-card">
+        <div class="category-image img">
+            {% if category.image %}
+            <img src="{{ category.image.url }}" alt="{{ category.name }} image">
+            {% else %}
+            <img src="{% static 'images/hero 1.jpg' %}" alt="{{ category.name }} image">
+            {% endif %}
+        </div>
+        <div class="category-content">
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description|truncatewords:20 }}</p>
+            <a href="{% url 'menu' %}?category={{ category.slug }}" class="btn btn-sm btn-outline-primary">
+                View Items <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</div>

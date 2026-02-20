@@ -1,0 +1,117 @@
+.contact-hero {
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+    url('{% static "images/contact-bg.jpg" %}');
+    background-size: cover;
+    background-position: center;
+}
+
+.info-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+        // background: rgba(255, 107, 53, 0.1);
+        // border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.form-control,
+.form-select {
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+}
+
+.accordion-button {
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-radius: 10px !important;
+    padding: 15px 20px;
+    font-weight: 500;
+
+    &:not(.collapsed) {
+        background-color: rgba(255, 107, 53, 0.1);
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+        border-color: var(--primary-color);
+    }
+}
+
+.accordion-item {
+    border: none;
+    margin-bottom: 15px;
+}
+
+.accordion-body {
+    padding: 20px;
+    background-color: white;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+}
+
+.map-container {
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+}
+
+.social-links .btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #e55a28;
+}
+
+/* Form validation styles */
+.form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.form-control.is-valid {
+    border-color: #28a745;
+}
+
+.form-select.is-invalid {
+    border-color: #dc3545;
+}
+
+.form-select.is-valid {
+    border-color: #28a745;
+}

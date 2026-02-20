@@ -1,0 +1,468 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Contact Us - FastFood Express{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}?t={% now 'U' %}">
+{% endblock %}
+
+
+{% block content %}
+<!-- Hero Section -->
+<section class="contact-hero py-5 mt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">Get in Touch</h1>
+                <p class="lead mb-4">We'd love to hear from you! Whether you have questions, feedback, or just want to say hello.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information -->
+<section class="contact-info py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="info-card text-center p-4 h-100">
+                    <div class="info-icon mb-4">
+                        <i class="fas fa-map-marker-alt fa-4x text-secondary"></i>
+                    </div>
+                    <h4 class="mb-3">Visit Us</h4>
+                    <p class="mb-2">123 Food Street</p>
+                    <p class="mb-2">City Center</p>
+                    <p>Zip Code: 10001</p>
+                    <a href="#map" class="btn btn-sm btn-outline-primary mt-2">
+                        <i class="fas fa-directions me-1"></i>Get Directions
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="info-card text-center p-4 h-100">
+                    <div class="info-icon mb-4">
+                        <i class="fas fa-clock fa-4x text-secondary"></i>
+                    </div>
+                    <h4 class="mb-3">Opening Hours</h4>
+                    <p class="mb-2"><strong>Mon - Thu:</strong> 10:00 AM - 10:00 PM</p>
+                    <p class="mb-2"><strong>Fri - Sat:</strong> 10:00 AM - 11:00 PM</p>
+                    <p class="mb-2"><strong>Sunday:</strong> 11:00 AM - 9:00 PM</p>
+                    <p class="text-muted small">*Holiday hours may vary</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="info-card text-center p-4 h-100">
+                    <div class="info-icon mb-4">
+                        <i class="fas fa-phone-alt fa-4x text-secondary"></i>
+                    </div>
+                    <h4 class="mb-3">Contact Details</h4>
+                    <p class="mb-2">
+                        <i class="fas fa-phone me-2 text-primary"></i>
+                        <a href="tel:+1234567890">+1 (234) 567-890</a>
+                    </p>
+                    <p class="mb-2">
+                        <i class="fas fa-envelope me-2 text-primary"></i>
+                        <a href="mailto:info@fastfoodexpress.com">info@fastfoodexpress.com</a>
+                    </p>
+                    <p class="mb-2">
+                        <i class="fab fa-whatsapp me-2 text-primary"></i>
+                        <a href="https://wa.me/1234567890">+1 (234) 567-890</a>
+                    </p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="btn btn-sm btn-outline-primary me-2">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="btn btn-sm btn-outline-primary me-2">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-sm btn-outline-primary">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form -->
+<section class="contact-form py-5 bg-light" id="contact-form">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="fas fa-paper-plane me-2"></i>Send us a Message</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post" id="contactForm" novalidate>
+                            {% csrf_token %}
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="invalid-feedback">Please enter a valid email.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+1 (234) 567-890">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject *</label>
+                                <select class="form-select" id="subject" name="subject" required>
+                                    <option value="" selected disabled>Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="feedback">Feedback/Suggestion</option>
+                                    <option value="complaint">Complaint</option>
+                                    <option value="catering">Catering Inquiry</option>
+                                    <option value="partnership">Partnership Opportunity</option>
+                                    <option value="employment">Employment Opportunity</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a subject.</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Tell us what's on your mind..."></textarea>
+                                <div class="invalid-feedback">Please enter your message.</div>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to our newsletter for updates and special offers
+                                </label>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="text-muted">Quick answers to common questions</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="accordion" id="faqAccordion">
+                    <!-- FAQ 1 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                What are your delivery options?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Currently, we offer in-store pickup only. You can order online through our website or app, and your food will be ready for pickup at the specified time. This ensures your food is fresh and hot when you collect it. We're working on delivery options and will announce them soon!
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 2 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Do you offer catering for events?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes! We offer catering services for events, parties, and corporate functions. Our catering menu includes party packs, platters, and custom options. Please contact us through the form above or call us directly to discuss your catering needs at least 48 hours in advance.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 3 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We accept cash, credit/debit cards (Visa, MasterCard, American Express), and mobile payments. For online orders, we accept all major credit cards and digital wallets. All payments are processed securely.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 4 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Are there vegetarian/vegan options?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes! We have several vegetarian options including our famous chips (can be cooked separately), veggie burgers, and loaded fries. For vegan options, we can customize many dishes - just let us know your preferences when ordering. Allergen information is available upon request.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 5 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                How does the OTP verification work?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                For security and to ensure we can contact you about your order, we use OTP (One-Time Password) verification. When you place an order (as a guest or new user), we'll send a 6-digit code via SMS and WhatsApp to the phone number you provide. Enter this code on our website to verify your identity. The OTP expires after 10 minutes for security.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 6 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                Can I modify or cancel my order?
+                            </button>
+                        </h2>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can modify or cancel your order within 5 minutes of placing it by calling us directly at <a href="tel:+1234567890">+1 (234) 567-890</a>. After 5 minutes, we begin preparing your food to ensure timely service, so modifications may not be possible. If you need to cancel after this time, please call us immediately and we'll do our best to accommodate your request.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted">Didn't find your answer? <a href="#contact-form">Contact us directly</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Location Map -->
+<section class="location-map py-5 bg-light" id="map">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Find Us</h2>
+            <p class="text-muted">Visit our location</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow">
+                    <div class="card-body p-0">
+                        <div class="map-container">
+                            <!-- Embedded Google Map -->
+                            <div class="ratio ratio-16x9">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316774c021%3A0xd8d3c0b3866f5f9c!2s123%20Food%20St%2C%20New%20York%2C%20NY%2010001!5e0!3m2!1sen!2sus!4v1634567890123!5m2!1sen!2sus" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Parking Information</h5>
+                                    <ul class="list-unstyled text-muted">
+                                        <li class="mb-2"><i class="fas fa-parking me-2 text-primary"></i>Street parking available</li>
+                                        <li class="mb-2"><i class="fas fa-car me-2 text-primary"></i>Parking lot behind building</li>
+                                        <li><i class="fas fa-wheelchair me-2 text-primary"></i>Accessible parking spots</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Public Transport</h5>
+                                    <ul class="list-unstyled text-muted">
+                                        <li class="mb-2"><i class="fas fa-subway me-2 text-primary"></i>Subway: Line 1, 2, 3 (Food St Station)</li>
+                                        <li class="mb-2"><i class="fas fa-bus me-2 text-primary"></i>Bus: M5, M7, M20</li>
+                                        <li><i class="fas fa-bicycle me-2 text-primary"></i>Bike racks available</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feedback Success Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>Message Sent</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <i class="fas fa-paper-plane fa-4x text-success mb-3"></i>
+                <h4>Thank You!</h4>
+                <p class="text-muted">Your message has been sent successfully. We'll get back to you within 24 hours.</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Continue Browsing</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Form validation
+    const contactForm = document.getElementById('contactForm');
+    
+    contactForm.addEventListener('submit', function(event) {
+        if (!contactForm.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        } else {
+            event.preventDefault();
+            // In a real application, this would submit to the server
+            // For demo purposes, we'll show a success modal
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                newsletter: document.getElementById('newsletter').checked
+            };
+            
+            // Here you would normally send the data to your server
+            // For example: $.post('/contact/submit/', formData, function(response) { ... });
+            
+            // Show success modal
+            const feedbackModal = new bootstrap.Modal(document.getElementById('feedbackModal'));
+            feedbackModal.show();
+            
+            // Reset form
+            contactForm.reset();
+            contactForm.classList.remove('was-validated');
+            
+            // Send form data to server (AJAX example)
+            $.ajax({
+                url: '/contact/submit/', // You'll need to create this endpoint
+                method: 'POST',
+                data: formData,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                success: function(response) {
+                    console.log('Message sent successfully:', response);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error sending message:', error);
+                }
+            });
+        }
+        
+        contactForm.classList.add('was-validated');
+    });
+    
+    // Phone number formatting
+    $('#phone').on('input', function() {
+        let phone = $(this).val().replace(/\D/g, '');
+        if (phone.length > 0) {
+            phone = phone.match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+            $(this).val(!phone[2] ? phone[1] : '(' + phone[1] + ') ' + phone[2] + (phone[3] ? '-' + phone[3] : ''));
+        }
+    });
+    
+    // FAQ accordion auto-close others
+    $('.accordion-button').click(function() {
+        const target = $(this).data('bs-target');
+        $('.accordion-collapse').not(target).collapse('hide');
+    });
+    
+    // Smooth scroll to contact form from FAQ
+    $('a[href="#contact-form"]').click(function(e) {
+        e.preventDefault();
+        $('html, body').animate({
+            scrollTop: $('#contact-form').offset().top - 100
+        }, 500);
+    });
+    
+    // Smooth scroll to map
+    $('a[href="#map"]').click(function(e) {
+        e.preventDefault();
+        $('html, body').animate({
+            scrollTop: $('#map').offset().top - 100
+        }, 500);
+    });
+    
+    // Get directions button
+    $('.btn-outline-primary[href*="directions"]').click(function(e) {
+        e.preventDefault();
+        const address = encodeURIComponent('123 Food Street, City Center, 10001');
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=${address}`, '_blank');
+    });
+    
+    // WhatsApp button
+    $('a[href*="wa.me"]').click(function(e) {
+        e.preventDefault();
+        const message = encodeURIComponent('Hello! I have a question about FastFood Express.');
+        window.open('https://wa.me/1234567890?text=' + message, '_blank');
+    });
+    
+    // Email button
+    $('a[href^="mailto:"]').click(function(e) {
+        e.preventDefault();
+        const subject = encodeURIComponent('Inquiry - FastFood Express');
+        const body = encodeURIComponent('Hello,\n\nI would like to inquire about...');
+        window.location.href = 'mailto:info@fastfoodexpress.com?subject=' + subject + '&body=' + body;
+    });
+    
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,1 @@
+Django mysqlclient django-crispy-forms crispy-bootstrap5 django-allauth djangorestframework django-cors-headers python-dotenv twilio whatsapp-api-client-python Pillow requests

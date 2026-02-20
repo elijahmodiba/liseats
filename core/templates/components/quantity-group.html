@@ -1,0 +1,16 @@
+<div class="input-group" 
+    {% if hidden %} 
+        style="display:none; width: 100%; max-width: 145px;"
+    {% else %}
+        style="width: 100%; max-width: 145px;"
+    {% endif %}
+>
+    <button class="btn btn-outline-secondary btn-sm cart-minus">-</button>
+
+    <span class="btn-spinner px-2 border border-3 form-control text-center hidden"><i
+            class="fa-solid fa-circle-notch fa-spin"></i></span>
+    <input type="number" class="form-control form-control-sm text-center cart-quantity" value="{{ quantity }}"
+        max="10" autocomplete="off">
+
+    <button class="btn btn-outline-secondary btn-sm cart-plus">+</button>
+</div>

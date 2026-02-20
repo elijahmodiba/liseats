@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - FastFood Express{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static '/css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="about-hero py-5 mt-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1 class="display-4 fw-bold mb-4">Our Story</h1>
+                <p class="lead mb-4">From a small food truck to your favorite fast food destination, we've been serving smiles since 2010.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'menu' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-utensils me-2"></i>View Our Menu
+                    </a>
+                    <a href="#contact" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-map-marker-alt me-2"></i>Visit Us
+                    </a>
+                </div>
+            </div>
+            <!-- <div class="col-lg-6">
+                <img src="{% static 'images/hero 1.jpg' %}" alt="Our Restaurant" class="img-fluid rounded shadow">
+            </div> -->
+        </div>
+    </div>
+</section>
+
+<!-- Our Mission -->
+<section class="our-mission py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- <div class="col-lg-6 order-lg-2">
+                <div class="mission-image">
+                    <img src="{% static 'images/mission.jpg' %}" alt="Our Mission" class="img-fluid rounded shadow">
+                </div>
+            </div> -->
+            <div class="col-12 order-lg-1">
+                <h2 class="section-title text-center mb-4">Our Mission</h2>
+                <p class="mb-5">At FastFood Express, we believe that great food should be accessible, delicious, and served with a smile. Our mission is to provide quick, high-quality meals that bring people together and create memorable dining experiences.</p>
+                
+                <div class="mission-points">
+                    <div class="d-flex align-items-start mb-5">
+                        <div class="mission-icon me-3">
+                            <i class="fas fa-leaf text-secondary fa-4x"></i>
+                        </div>
+                        <div>
+                            <h5>Fresh Ingredients</h5>
+                            <p class="text-muted mb-0">We source locally whenever possible and use only the freshest ingredients.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-start mb-5">
+                        <div class="mission-icon me-3">
+                            <i class="fas fa-bolt text-secondary fa-4x"></i>
+                        </div>
+                        <div>
+                            <h5>Quick Service</h5>
+                            <p class="text-muted mb-0">Your time is valuable. We prepare and serve your food quickly without compromising quality.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-start mb-5">
+                        <div class="mission-icon me-3">
+                            <i class="fas fa-heart text-secondary fa-4x"></i>
+                        </div>
+                        <div>
+                            <h5>Made with Love</h5>
+                            <p class="text-muted mb-0">Every dish is prepared with care and attention to detail, just like home cooking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Values -->
+<section class="our-values py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Our Values</h2>
+            <p class="text-muted">The principles that guide everything we do</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="value-card text-center p-4 h-100">
+                    <div class="value-icon mb-4">
+                        <i class="fas fa-users fa-4x text-secondary"></i>
+                    </div>
+                    <h4 class="mb-3">Community Focused</h4>
+                    <p class="text-muted">We're proud to be part of the local community and support local suppliers, charities, and events.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="value-card text-center p-4 h-100">
+                    <div class="value-icon mb-4">
+                        <i class="fas fa-recycle fa-4x text-secondary"></i>
+                    </div>
+                    <h4 class="mb-3">Sustainability</h4>
+                    <p class="text-muted">We're committed to eco-friendly practices, from biodegradable packaging to energy-efficient equipment.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="value-card text-center p-4 h-100">
+                    <div class="value-icon mb-4">
+                        <i class="fas fa-award fa-4x text-secondary"></i>
+                    </div>
+                    <h4 class="mb-3">Quality First</h4>
+                    <p class="text-muted">Never compromising on quality - from ingredients to preparation to service.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Meet Our Team</h2>
+            <p class="text-muted">The passionate people behind your favorite meals</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card text-center">
+                    <div class="team-image mb-3">
+                        <img src="{% static 'images/user.png' %}" alt="John Doe" class="img-fluid rounded-circle">
+                    </div>
+                    <h4>John Doe</h4>
+                    <p class="text-primary mb-2">Founder & Head Chef</p>
+                    <p class="text-muted small">With 15+ years of culinary experience, John ensures every dish meets our high standards.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card text-center">
+                    <div class="team-image mb-3">
+                        <img src="{% static 'images/user.png' %}" alt="Jane Smith" class="img-fluid rounded-circle">
+                    </div>
+                    <h4>Jane Smith</h4>
+                    <p class="text-primary mb-2">Operations Manager</p>
+                    <p class="text-muted small">Jane keeps everything running smoothly, from inventory to customer service.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card text-center">
+                    <div class="team-image mb-3">
+                        <img src="{% static 'images/user.png' %}" alt="Mike Johnson" class="img-fluid rounded-circle">
+                    </div>
+                    <h4>Mike Johnson</h4>
+                    <p class="text-primary mb-2">Kitchen Supervisor</p>
+                    <p class="text-muted small">Mike leads our kitchen team, ensuring every order is perfect and served hot.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card text-center">
+                    <div class="team-image mb-3">
+                        <img src="{% static 'images/user.png' %}" alt="Sarah Williams" class="img-fluid rounded-circle">
+                    </div>
+                    <h4>Sarah Williams</h4>
+                    <p class="text-primary mb-2">Customer Service Lead</p>
+                    <p class="text-muted small">Sarah and her team ensure every customer has an exceptional experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline -->
+<!-- <section class="timeline-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Our Journey</h2>
+            <p class="text-muted">How we grew from a food truck to your favorite spot</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2010</div>
+                <div class="timeline-content">
+                    <h4>Humble Beginnings</h4>
+                    <p>Started as a single food truck serving classic chips and wings at local events.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2013</div>
+                <div class="timeline-content">
+                    <h4>First Restaurant</h4>
+                    <p>Opened our first brick-and-mortar location with expanded menu including burgers and kotas.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2016</div>
+                <div class="timeline-content">
+                    <h4>Online Ordering</h4>
+                    <p>Launched our first website with basic online ordering system.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2020</div>
+                <div class="timeline-content">
+                    <h4>Modernization</h4>
+                    <p>Completely rebuilt our ordering system with OTP verification and real-time tracking.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2024</div>
+                <div class="timeline-content">
+                    <h4>Looking Forward</h4>
+                    <p>Planning expansion to new locations while maintaining our commitment to quality and service.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+<!-- Testimonials -->
+<section class="testimonials py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="text-muted">Real feedback from real customers</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card p-4">
+                    <div class="rating mb-3">
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                    </div>
+                    <p class="mb-4">"The best chips in town! Always crispy and perfectly seasoned. The online ordering makes pickup so convenient."</p>
+                    <div class="d-flex align-items-center">
+                        <img src="{% static 'images/customer1.jpg' %}" alt="Alex Johnson" class="rounded-circle me-3" width="50">
+                        <div>
+                            <h6 class="mb-0">Alex Johnson</h6>
+                            <small class="text-muted">Regular Customer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="testimonial-card p-4">
+                    <div class="rating mb-3">
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                    </div>
+                    <p class="mb-4">"Love the wings! The buffalo sauce is perfect - spicy but not overwhelming. Great for game nights!"</p>
+                    <div class="d-flex align-items-center">
+                        <img src="{% static 'images/customer2.jpg' %}" alt="Sarah Miller" class="rounded-circle me-3" width="50">
+                        <div>
+                            <h6 class="mb-0">Sarah Miller</h6>
+                            <small class="text-muted">Food Blogger</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="testimonial-card p-4">
+                    <div class="rating mb-3">
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                    </div>
+                    <p class="mb-4">"The kota is authentic and delicious! Brings back memories of South Africa. Service is always friendly and fast."</p>
+                    <div class="d-flex align-items-center">
+                        <img src="{% static 'images/customer3.jpg' %}" alt="David Wilson" class="rounded-circle me-3" width="50">
+                        <div>
+                            <h6 class="mb-0">David Wilson</h6>
+                            <small class="text-muted">Local Business Owner</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="display-5 mb-4">Taste the Difference</h2>
+        <p class="lead mb-4">Experience the quality and service that keeps customers coming back.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a href="{% url 'menu' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-utensils me-2"></i>Order Now
+            </a>
+            <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-user-plus me-2"></i>Join Our Community
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

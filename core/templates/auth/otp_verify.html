@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify OTP - LisEats{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Verify Phone Number</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <i class="fas fa-mobile-alt me-2"></i>
+                        We've sent a 6-digit OTP to <strong>{{ phone_number }}</strong>
+                        <br>
+                        <small class="text-muted">Check your SMS and WhatsApp messages</small>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <div class="otp-timer display-6 text-primary" id="otpTimer">10:00</div>
+                        <small class="text-muted">OTP expires in</small>
+                    </div>
+
+                    <form method="post" id="otpForm">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="id_otp_code" class="form-label">Enter OTP Code</label>
+                            <div class="otp-input-group">
+                                {{ form.otp_code }}
+                            </div>
+                            {% if form.otp_code.errors %}
+                            <div class="text-danger small">
+                                {{ form.otp_code.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check-circle me-2"></i>Verify OTP
+                            </button>
+
+                            <button type="button" class="btn btn-outline-secondary" id="resendOtp" disabled>
+                                <i class="fas fa-redo me-2"></i>
+                                Resend OTP (<span id="resendTimer">60</span>s)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body text-center">
+                    <h6><i class="fas fa-info-circle me-2 text-info"></i>Didn't receive the OTP?</h6>
+                    <p class="small text-muted mb-2">
+                        Make sure you entered the correct phone number.
+                        Check your spam folder for WhatsApp messages.
+                    </p>
+                    <p class="small text-muted">
+                        The OTP is sent via both SMS and WhatsApp for your convenience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let otpTimer = 600; // 10 minutes in seconds
+        let resendTimer = 60; // 60 seconds
+
+        const otpTimerEl = document.getElementById('otpTimer');
+        const resendTimerEl = document.getElementById('resendTimer');
+        const resendBtn = document.getElementById('resendOtp');
+        const otpInput = document.getElementById('id_otp_code');
+        const otpForm = document.getElementById('otpForm');
+
+        // Start OTP countdown
+        const otpCountdown = setInterval(function () {
+            const minutes = Math.floor(otpTimer / 60);
+            const seconds = otpTimer % 60;
+
+            otpTimerEl.textContent =
+                minutes.toString().padStart(2, '0') + ':' +
+                seconds.toString().padStart(2, '0');
+
+            if (otpTimer <= 0) {
+                clearInterval(otpCountdown);
+                otpTimerEl.classList.add('text-danger');
+                showToast('OTP Expired', 'Your OTP has expired. Please request a new one.', 'error');
+            }
+
+            otpTimer--;
+        }, 1000);
+
+        // Start resend countdown
+        const resendCountdown = setInterval(function () {
+            resendTimerEl.textContent = resendTimer;
+
+            if (resendTimer <= 0) {
+                clearInterval(resendCountdown);
+                resendBtn.disabled = false;
+                resendBtn.textContent = 'Resend OTP';
+            }
+
+            resendTimer--;
+        }, 1000);
+
+        // Auto-submit when 6 digits entered
+        otpInput.addEventListener('input', function () {
+            if (this.value.length === 6) {
+                otpForm.submit();
+            }
+        });
+
+        // Resend OTP
+        resendBtn.addEventListener('click', function () {
+            //  resend otp logic
+            showToast('Success', 'New OTP sent to your phone.', 'success');
+
+            // Reset timers
+            otpTimer = 600;
+            resendTimer = 60;
+            otpTimerEl.classList.remove('text-danger');
+            resendBtn.disabled = true;
+
+            clearInterval(otpCountdown);
+            clearInterval(resendCountdown);
+
+            // Start new timers (you would need to redefine the intervals)
+            // For simplicity, reload the page
+            location.reload();
+        });
+
+        function showToast(title, message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-bg-${type} border-0 position-fixed bottom-0 end-0 m-3`;
+            toast.setAttribute('role', 'alert');
+
+            toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">
+                    <strong>${title}:</strong> ${message}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+
+            document.body.appendChild(toast);
+
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+
+            toast.addEventListener('hidden.bs.toast', function () {
+                toast.remove();
+            });
+        }
+    });
+
+</script>
+{% endblock %}

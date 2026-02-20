@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}LisEats - Menu{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/menu.css' %}?t={% now 'U' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">Our Menu</h1>
+            <p class="lead text-muted">Choose from our delicious selection of fast food favorites</p>
+        </div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+        <h4 class="mb-3">Categories</h4>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'menu' %}" 
+               class="badge category-badge {% if not selected_category %}active bg-primary{% else %}bg-light text-dark{% endif %} p-3">
+                All Items
+            </a>
+            {% for category in categories %}
+            <a href="{% url 'menu' %}?category={{ category.slug }}" 
+               class="badge category-badge {% if selected_category == category.slug %}active bg-primary{% else %}bg-light text-dark{% endif %} p-3">
+                {{ category.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4">
+        {% for product in products %}
+        {% include 'components/product-card.html' %}
+
+        <!-- Product Modal -->
+        <div class="modal fade" id="productModal{{ product.id }}" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ product.name }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                {% if product.image %}
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-modal-image">
+                                {% else %}
+                                    <img src="{% static 'images/default-product.jpg' %}" alt="{{ product.name }}" class="product-modal-image">
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <h4>{{ product.name }}</h4>
+                                <p class="text-muted">{{ product.category.name }} • {{ product.get_size_display }}</p>
+                                
+                                <div class="mb-3">
+                                    <h5 class="text-primary">R{{ product.price }}</h5>
+                                </div>
+                                
+                                <p>{{ product.description }}</p>
+                                
+                                {% if product.ingredients %}
+                                <div class="mb-3">
+                                    <h6>Ingredients:</h6>
+                                    <p class="small">{{ product.ingredients }}</p>
+                                </div>
+                                {% endif %}
+                                
+                                {% if product.calories %}
+                                <div class="mb-3">
+                                    <h6>Nutrition:</h6>
+                                    <p class="small">Calories: {{ product.calories }} kcal</p>
+                                </div>
+                                {% endif %}
+                                
+                                <div class="mb-3">
+                                    <h6>Preparation Time:</h6>
+                                    <p class="small">{{ product.preparation_time }} minutes</p>
+                                </div>
+                                
+                                {% if product.is_available %}
+                                <div class="d-flex align-items-center">
+                                    <div class="input-group me-3" style="width: 120px;">
+                                        <button class="btn btn-outline-secondary minus-btn" type="button">-</button>
+                                        <input type="number" class="form-control text-center quantity-input" value="1" min="1" max="10">
+                                        <button class="btn btn-outline-secondary plus-btn" type="button">+</button>
+                                    </div>
+                                    <button class="btn btn-primary add-to-cart-modal" 
+                                            data-product-id="{{ product.id }}"
+                                            data-product-name="{{ product.name }}">
+                                        <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                                    </button>
+                                </div>
+                                {% else %}
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>This item is currently unavailable.
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="fas fa-utensils fa-4x text-muted mb-3"></i>
+            <h4>No products found</h4>
+            <p class="text-muted">Try selecting a different category.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- <script>
+$(document).ready(function() {
+    // Quantity controls
+    $('.plus-btn').click(function() {
+        const input = $(this).siblings('.quantity-input');
+        let value = parseInt(input.val());
+        if (value < 10) {
+            input.val(value + 1);
+        }
+    });
+    
+    $('.minus-btn').click(function() {
+        const input = $(this).siblings('.quantity-input');
+        let value = parseInt(input.val());
+        if (value > 1) {
+            input.val(value - 1);
+        }
+    });
+    
+    // Add to cart from modal
+    $('.add-to-cart-modal').click(function() {
+        const productId = $(this).data('product-id');
+        const productName = $(this).data('product-name');
+        const quantity = $(this).closest('.modal-body').find('.quantity-input').val();
+        const modal = $(this).closest('.modal');
+        
+        $.ajax({
+            url: '{% url "add_to_cart" %}',
+            method: 'POST',
+            data: JSON.stringify({
+                'product_id': productId,
+                'quantity': parseInt(quantity)
+            }),
+            contentType: 'application/json',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            success: function(response) {
+                if (response.success) {
+                    $('.cart-count').text(response.cart_items_count);
+                    showToast('Success', quantity + ' x ' + productName + ' added to cart!', 'success');
+                    
+                    // Close modal
+                    const bsModal = bootstrap.Modal.getInstance(modal[0]);
+                    bsModal.hide();
+                } else {
+                    showToast('Error', response.message, 'error');
+                }
+            }
+        });
+    });
+    
+    // Add to cart from card
+    $('.add-to-cart').click(function() {
+        const productId = $(this).data('product-id');
+        const productName = $(this).data('product-name');
+        
+        $.ajax({
+            url: '{% url "add_to_cart" %}',
+            method: 'POST',
+            data: JSON.stringify({
+                'product_id': productId,
+                'quantity': 1
+            }),
+            contentType: 'application/json',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            success: function(response) {
+                if (response.success) {
+                    $('.cart-count').text(response.cart_items_count);
+                    showToast('Success', productName + ' added to cart!', 'success');
+                } else {
+                    showToast('Error', response.message, 'error');
+                }
+            }
+        });
+    });
+    
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    function showToast(title, message, type) {
+        const toast = $(`
+            <div class="toast align-items-center text-bg-${type} border-0 position-fixed bottom-0 end-0 m-3" role="alert">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <strong>${title}:</strong> ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        `);
+        
+        $('body').append(toast);
+        const bsToast = new bootstrap.Toast(toast[0]);
+        bsToast.show();
+        
+        toast.on('hidden.bs.toast', function() {
+            $(this).remove();
+        });
+    }
+});
+</script> -->
+{% endblock %}

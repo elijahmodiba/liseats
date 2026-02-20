@@ -1,0 +1,1 @@
+sass --watch --style=compressed ./core/static/scss:./core/static/css
