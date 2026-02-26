@@ -12,9 +12,17 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 import os
+from dotenv import load_dotenv
+from csp.constants import NONE, SELF
+
+# Load the .env file
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = eval(os.getenv('DEBUG', 'True'))
 
 
 # Quick-start development settings - unsuitable for production
@@ -23,9 +31,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-58&ndo3#ej(wi&-0(5-$x_69x0hixavgey%usw&e8^ottevlu%'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
+# ALLOWED_HOSTS = ['', 'liseats.pythonanywhere.com']
 ALLOWED_HOSTS = []
 
 
@@ -45,6 +52,7 @@ INSTALLED_APPS = [
     'corsheaders',
     "django_browser_reload",
     "django_watchfiles",
+    'csp',
 
     'core',
 ]
@@ -57,6 +65,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
+    'csp.middleware.CSPMiddleware',
 
     "django_browser_reload.middleware.BrowserReloadMiddleware",
 ]
@@ -85,15 +95,41 @@ WSGI_APPLICATION = 'liseat.wsgi.application'
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
+
+CONTENT_SECURITY_POLICY = {
+    "EXCLUDE_URL_PREFIXES": ["/excluded-path/"],
+    "DIRECTIVES": {
+        "default-src": None,#"cdn.example.net"],
+        "frame-ancestors": [SELF, "https://www.taptecs.com"],
+        "form-action": None,
+        "report-uri": "/csp-report/",
+    },
+}
+
+
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if DEBUG:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        },
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': os.getenv('DB_NAME'),
+            'USER': os.getenv('DB_USER'),
+            'PASSWORD': os.getenv('DB_PASSWORD'),
+            'HOST': os.getenv('DB_HOST'),
+            'OPTIONS': {
+                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            },
+        },
+    }
 
 
 # Password validation
@@ -132,6 +168,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / "static/"
 
 # Media files
 MEDIA_URL = '/media/'

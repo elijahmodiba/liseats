@@ -1,6 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import login, authenticate
 from django.contrib import messages
 from django.http import JsonResponse, HttpRequest
 from django.views.decorators.http import require_POST, require_http_methods
@@ -16,7 +15,7 @@ from .funcs import get_cart
 
 # Create your views here.
 from .models import (
-    User, Category, Product, Order, OrderItem,
+    Category, Product, Order, OrderItem,
     Cart, CartItem, OTP
 )
 from .forms import (
